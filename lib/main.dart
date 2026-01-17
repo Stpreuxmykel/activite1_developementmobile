@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'redacteurs.dart';
 
 void main() {
   runApp(const MonAppli());
@@ -26,6 +27,7 @@ class pageAccueil extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        
         // leading: IconButton(
         //   icon: const Icon(Icons.menu),
         //   onPressed: () {
@@ -35,6 +37,7 @@ class pageAccueil extends StatelessWidget {
         //     );
         //   },
         // ),
+        
         title: const Text('Magazine Infos'),
         centerTitle: true,
         backgroundColor: Colors.pink[400],
@@ -54,47 +57,86 @@ class pageAccueil extends StatelessWidget {
 
     //  Icon dynamique avec Drawer
 
-    drawer: Drawer(
-      child: ListView(
-        padding: EdgeInsets.zero,
-        children: [
-          // en tete du drawer
-          DrawerHeader(
-            decoration: BoxDecoration(
-              color: Colors.pink[400],
-            ),
-            child: const Text(
-              'Menu Magazine Infos',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 24,
-              ),
-            ),
+    // drawer: Drawer(
+    //   child: ListView(
+    //     padding: EdgeInsets.zero,
+    //     children: [
+    //       // en tete du drawer
+    //       DrawerHeader(
+    //         decoration: BoxDecoration(
+    //           color: Colors.pink[400],
+    //         ),
+    //         child: const Text(
+    //           'Menu Magazine Infos',
+    //           style: TextStyle(
+    //             color: Colors.white,
+    //             fontSize: 24,
+    //           ),
+    //         ),
+    //       ),
+
+    //       // Ajout de listes des options
+
+    //       ListTile(
+    //         leading: const Icon(Icons.home),
+    //         title: const Text('Acceuil'),
+    //         onTap: () {
+    //           Navigator.pop(context); // pour fermer le drawer
+
+    //         },
+    //       ),
+
+
+    //       ListTile(
+    //         leading: const Icon(Icons.settings),
+    //         title: const Text('Parametres'),
+    //         onTap: () {
+    //           Navigator.pop(context);
+    //           // ajout de navigation
+    //         },
+    //       )
+    //     ],
+    //   )
+    // ),
+
+
+
+
+    // Dans le Scaffold de pageAccueil, ajoutez la propriété drawer:
+  drawer: Drawer(
+    child: ListView(
+      children: [
+        const DrawerHeader(
+          decoration: BoxDecoration(
+            color: Colors.blue,
           ),
-
-          // Ajout de listes des options
-
-          ListTile(
-            leading: const Icon(Icons.home),
-            title: const Text('Acceuil'),
-            onTap: () {
-              Navigator.pop(context); // pour fermer le drawer
-
-            },
+          child: Text(
+            'Magazine Infos',
+            style: TextStyle(color: Colors.white, fontSize: 24),
           ),
-
-
-          ListTile(
-            leading: const Icon(Icons.settings),
-            title: const Text('Parametres'),
-            onTap: () {
-              Navigator.pop(context);
-              // ajout de navigation
-            },
-          )
-        ],
-      )
+        ),
+        ListTile(
+          leading: const Icon(Icons.home),
+          title: const Text('Accueil'),
+          onTap: () {
+            Navigator.pop(context); // Ferme le drawer
+            // Nous sommes déjà sur la page d'accueil
+          },
+        ),
+        ListTile(
+          leading: const Icon(Icons.people),
+          title: const Text('Gestion des rédacteurs'),
+          onTap: () {
+            Navigator.pop(context); // Ferme le drawer
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const RedacteurInterface()),
+            );
+          },
+        ),
+      ],
     ),
+  ),
 
 
       body: SingleChildScrollView(
